@@ -1,15 +1,16 @@
 import { ImageResponse } from 'next/og';
 import { NextRequest } from 'next/server';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 
-export const runtime = 'edge';
+export const runtime = 'nodejs';
 
 export async function GET(req: NextRequest) {
   const { searchParams } = req.nextUrl;
   const postTitle = searchParams.get('title');
-  const font = fetch(
-    new URL('../../public/fonts/kaisei-tokumin-bold.ttf', import.meta.url)
-  ).then((res) => res.arrayBuffer());
-  const fontData = await font;
+  const fontData = await readFile(
+    path.join(process.cwd(), 'public/fonts/kaisei-tokumin-bold.ttf')
+  );
 
   return new ImageResponse(
     (
