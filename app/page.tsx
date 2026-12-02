@@ -52,7 +52,6 @@ function ChannelLink({ img, link, name }) {
               src={img}
               height={64}
               width={64}
-              sizes="33vw"
               className="h-16 w-16 rounded-full border border-neutral-200 dark:border-neutral-700"
               priority
             />
@@ -245,7 +244,7 @@ export default function Page() {
             alt="Painting"
             src={town}
             fill
-            sizes="(min-width: 768px) 213px, 33vw"
+            sizes="(max-width: 768px) 213px, 33vw"
             priority
             className="rounded-lg object-cover"
           />
